@@ -54,6 +54,13 @@
       <origin xyz="0 0 0" rpy="0 0 0" />
     </xacro:ur_robot>
 
+    <!-- Geometry only: use_fake_hardware makes the gripper's ros2_control
+         component a mock (mock_components/GenericSystem), so the UR driver's
+         controller_manager never opens /tmp/ttyUR. The real Hand-E hardware
+         interface does a blocking Modbus serial exchange in every read()/
+         write(), which would stall the UR's 500 Hz loop, and needs the tool
+         RS-485 taken away from the Robotiq URCap. The gripper is driven by
+         springcontroller's hande_gripper_node over the URCap socket instead. -->
     <xacro:robotiq_hande_gripper prefix="" parent="${ur_type}_tool0"
 				 name="handE" grip_pos_min="0"
 				 grip_pos_max="0.025"
@@ -63,7 +70,7 @@
 				 data_bits="8"
 				 stop_bit="1"
 				 slave_id="9"
-				 use_fake_hardware="false"
+				 use_fake_hardware="true"
 >
     </xacro:robotiq_hande_gripper>
 
