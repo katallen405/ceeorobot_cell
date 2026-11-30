@@ -58,10 +58,33 @@ def generate_launch_description():
             description="Kinematics calibration YAML passed to ur_robot_driver.",
         )
     )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "include_gripper",
+            default_value="true",
+            description=(
+                "Also start springcontroller's hande_gripper_node (Hand-E over the "
+                "Robotiq URCap socket): /hande_gripper/gripper_command (SetBool, "
+                "true closes) and /hande_gripper/activate. It never moves the jaws "
+                "until the first command."
+            ),
+        )
+    )
+
+    # The Hand-E is geometry only in the cell model (mock ros2_control
+    # hardware); this node is what actually drives it.
+    gripper_node = Node(
+        package="springcontroller",
+        executable="hande_gripper_node",
+        output="screen",
+        parameters=[{"robot_ip": robot_ip}],
+        condition=IfCondition(LaunchConfiguration("include_gripper")),
+    )
 
     return LaunchDescription(
         declared_arguments
         + [
+            gripper_node,
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(
                     [

@@ -18,7 +18,8 @@
   <exec_depend>xacro</exec_depend>
   <exec_depend>ur_description</exec_depend>
   <exec_depend>ur_robot_driver</exec_depend>
-  
+  <exec_depend>springcontroller</exec_depend>  <!-- hande_gripper_node -->
+
   <export>
     <build_type>ament_cmake</build_type>
   </export>
