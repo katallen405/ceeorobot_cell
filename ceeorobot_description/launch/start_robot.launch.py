@@ -47,6 +47,17 @@ def generate_launch_description():
     declared_arguments.append(
         DeclareLaunchArgument("launch_rviz", default_value="false", description="Launch RViz?")
     )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "kinematics_params_file",
+            # This arm's own calibration (checksum calib_13668640781438216689,
+            # which the driver checks against the robot on startup).
+            default_value=PathJoinSubstitution(
+                [FindPackageShare("ceeorobot_description"), "config", "my_robot_calibration.yaml"]
+            ),
+            description="Kinematics calibration YAML passed to ur_robot_driver.",
+        )
+    )
 
     return LaunchDescription(
         declared_arguments
@@ -66,6 +77,7 @@ def generate_launch_description():
                 launch_arguments={
                     "ur_type": ur_type,
                     "robot_ip": robot_ip,
+                    "kinematics_params_file": LaunchConfiguration("kinematics_params_file"),
                     "headless_mode": "true",
                     "tf_prefix": [LaunchConfiguration("ur_type"), "_"],
                     "rviz_config_file": PathJoinSubstitution(
