@@ -67,6 +67,13 @@ def generate_launch_description():
                     "ur_type": ur_type,
                     "robot_ip": robot_ip,
                     "tf_prefix": [LaunchConfiguration("ur_type"), "_"],
+                    "description_file": PathJoinSubstitution(
+                        [
+                            FindPackageShare("ceeorobot_description"),
+                            "urdf",
+                            "ceeorobot_cell.urdf.xacro",
+                            ]
+                        ),
                     "rviz_config_file": PathJoinSubstitution(
                         [
                             FindPackageShare("ceeorobot_description"),
