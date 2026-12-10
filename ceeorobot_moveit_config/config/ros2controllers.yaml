@@ -4,7 +4,7 @@ controller_manager:
     ur3e_arm_controller:
       type: joint_trajectory_controller/JointTrajectoryController
     gripper_controller:
-      type: position_controllers/GripperActionController
+      type: parallel_gripper_action_controller/GripperActionController
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 ur3e_arm_controller:

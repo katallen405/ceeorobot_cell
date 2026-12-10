@@ -24,6 +24,9 @@
   <xacro:arg name="safety_k_position" default="20"/>
   <xacro:arg name="use_fake_hardware" default="false"/>
   <xacro:arg name="fake_sensor_commands" default="false"/>
+  <!-- ur_robot_driver (Jazzy+) passes these names instead of the *_fake_* ones. -->
+  <xacro:arg name="use_mock_hardware" default="$(arg use_fake_hardware)"/>
+  <xacro:arg name="mock_sensor_commands" default="$(arg fake_sensor_commands)"/>
   <xacro:arg name="headless_mode" default="false"/>
   <xacro:arg name="robot_ip" default="0.0.0.0"/>
   <xacro:arg name="script_filename" default=""/>
@@ -59,8 +62,8 @@
     safety_limits="$(arg safety_limits)"
     safety_pos_margin="$(arg safety_pos_margin)"
     safety_k_position="$(arg safety_k_position)"
-    use_fake_hardware="$(arg use_fake_hardware)"
-    fake_sensor_commands="$(arg fake_sensor_commands)"
+    use_fake_hardware="$(arg use_mock_hardware)"
+    fake_sensor_commands="$(arg mock_sensor_commands)"
     headless_mode="$(arg headless_mode)"
     robot_ip="$(arg robot_ip)"
     script_filename="$(arg script_filename)"

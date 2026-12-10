@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+  <xacro:include filename="$(find ur_robot_driver)/urdf/ur.ros2_control.xacro"/>
   <xacro:include filename="$(find robotiq_hande_description)/urdf/robotiq_hande_gripper.xacro"/>
   
   <xacro:macro name="ceeorobot_cell" params="
@@ -77,12 +78,22 @@
       kinematics_parameters_file="${kinematics_parameters_file}"
       physical_parameters_file="${physical_parameters_file}"
       visual_parameters_file="${visual_parameters_file}"
-      ur_type="${ur_type}"
       safety_limits="${safety_limits}"
       safety_pos_margin="${safety_pos_margin}"
       safety_k_position="${safety_k_position}"
-      use_fake_hardware="${use_fake_hardware}"
-      fake_sensor_commands="${fake_sensor_commands}"
+    >
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:ur_robot>
+
+    <!-- Since Jazzy, ur_robot is description-only; the hardware block is
+         ur_robot_driver's separate ur_ros2_control macro. -->
+    <xacro:ur_ros2_control
+      name="ceeo_${ur_type}"
+      tf_prefix="${ur_type}_"
+      kinematics_parameters_file="${kinematics_parameters_file}"
+      ur_type="${ur_type}"
+      use_mock_hardware="${use_fake_hardware}"
+      mock_sensor_commands="${fake_sensor_commands}"
       headless_mode="${headless_mode}"
       robot_ip="${robot_ip}"
       script_filename="${script_filename}"
@@ -105,9 +116,7 @@
       tool_tx_idle_chars="${tool_tx_idle_chars}"
       tool_device_name="${tool_device_name}"
       tool_tcp_port="${tool_tcp_port}"
-    >
-      <origin xyz="0 0 0" rpy="0 0 0" />
-    </xacro:ur_robot>
+    />
 
     <!-- Geometry only: use_fake_hardware makes the gripper's ros2_control
          component a mock (mock_components/GenericSystem), so the UR driver's
