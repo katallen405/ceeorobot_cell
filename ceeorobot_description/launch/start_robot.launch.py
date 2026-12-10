@@ -119,13 +119,11 @@ def generate_launch_description():
                             "ceeorobot_cell.urdf.xacro",
                             ]
                         ),
-                    "description_launchfile": PathJoinSubstitution(
-                        [
-                            FindPackageShare("ceeorobot_description"),
-                            "launch",
-                            "rsp.launch.py",
-                        ]
-                    ),
+                    # No description_launchfile: ur_robot_driver's own
+                    # ur_rsp.launch.py runs xacro on description_file with
+                    # the full argument set (script_filename, recipe files,
+                    # ports...). This package's rsp.launch.py passes only
+                    # six of them, which leaves script_filename empty.
                 }.items(),
             ),
         ]
